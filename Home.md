@@ -1,38 +1,33 @@
 Welcome to the linking_delpher wiki!
 
-SRC is what is, but must be addressable from your framework,
+## Data Structure
 
-```
+- SRC is basically the list of events; must be addressable from your framework.
 
-SRC_meta is the enriched and parsed SRC so we have distinct properties, we store this in NOSQL,
-         since we do not have a uniform idea what kind of fields we will attach, we want
-         max flexibiliry per record and iteration,
-         so our db-schema does not hold us back from adding new fields on the fly.
-```
-DST is the list of newspapers articles that are within your target SRU-query (all of them).
+- SRC_meta is the enriched and parsed SRC, so that we can have enriched properties; we also store this in NoSQL.
 
-```
-DST_meta is the enriched and parsed DST (newspaper articles) same as before with parsed an distinct properties,
-         and like before stored in NOSQL backend. 
-         Make this lazy loading, when you first requests dst_meta/1 it has to fetch the initial data from dst,
-         do the processings / ner / date_formatting ect., store results and display,
-         next time just show stored result.
 
-```
-ENT is a copy of wikidata entities, so we can reference to this from both sides,
-```
-    full dump of .nl avail, also handy if we can address this from our own framework.
-```
 
-ENT_meta is where we have the parsed per record info.
+> Why NoSQL? 
+>
+> since we do not have a uniform idea what kind of fields we will attach, we want max flexibiliry per record and iteration, so our db-schema does not hold us back from adding new fields on the fly.
 
 ```
   SRC_meta (event) has entries from ENT
-
+Example:
   http://framework/src/1 (Just the event)
   http://framework/src_meta/1 (Event + seperated in properties, enrichment (e.g. links to ENT) on the fly, or prefered stored).
+```
 
+- DST is the list of newspapers articles that are within your target SRU-query (all of them).
+- DST_meta is the enriched and parsed DST (newspaper articles) same as before with parsed an distinct properties, and like before stored in NOSQL backend. 
 
+>Make this lazy loading, when you first requests dst_meta/1 it has to fetch the initial data from ds.
+>
+> do the processings / ner / date_formatting ect., store results and display, next time just show stored result.
+
+```
+Example:
   DST_meta (newspaper_article) has enries from ENT
   http://framework/dst/1 (Just a newspaper, fulltext)
   http://framework/dst_meta/1 (Nespapers sperated in properties, enrichment (e.g. links to ENT) on the fly, or prefered stored).
@@ -40,12 +35,22 @@ ENT_meta is where we have the parsed per record info.
   http://framework/dst_meta/1/entities_raw (Nespapers sperated in properties, enrichment (e.g. links to ENT) on the fly, or prefered stored).
   http://framework/dst_meta/1/entities_linked (Nespapers sperated in properties, enrichment (e.g. links to ENT) on the fly, or prefered stored).
 ```
-  At this point we can make a disambig search index.
 
-  We start just indexing all src_meta and dst_meta in seperate indexes (Solr or Elasticserch),
+- ENT is a copy of wikidata entities, so we can reference to this from both sides
+> full dump of .nl avail, also handy if we can address this from our own framework.
+
+- ENT_meta is where we have the parsed per record info.
+
+
+----
+At this point we can make a disambigous search index.
+
+## Implementation
+
+1.  We start just indexing all src_meta and dst_meta in seperate indexes (Solr or Elasticserch),
    as well as ENT itself.
 
- And the final stage the disambig software can now traverse each event in de db, and use the indexes to make matches or at least come up with a nice candidate list.
+> And the final stage the disambig software can now traverse each event in de db, and use the indexes to make matches or at least come up with a nice candidate list.
 
 
 ----
@@ -132,11 +137,9 @@ DST_papers_meta / 1 /  fulltext:
 ```
 -----
 
-Tue Feb 17 09:35:55 AM CET 2026
+## Process Structure
 
-Thoughts on expanding and making it work,
-
-### A) 
+### A) Retrive Article
 
 
 Getting the dst-set / newspaper id's complete, 
@@ -152,7 +155,7 @@ and then in a loop fetch all identifiers and dates (maxrecords=10), store them o
 
 
 
-### B)
+### B) Named-Entity Recognition
 
 build a second Flask app, this time it will be a NER-wrapper,
 before passing text to the actual NER-engine, do a quick sanity check,
@@ -170,15 +173,16 @@ in this form: http://ner/?target=dst_meta/1/fulltext, and get our response.
 some hacky rudementary implementation of a zipf's law will do..
 
 so how manny of the total char as a percentage of the text are in:
->>> string.ascii_letters
+``` string.ascii_letters
 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'
 ?
+```
 
 
-### C)
+### C) Load Data 
 
 Start implementing the cache-mechanism in the http://framework app,
-we'll use NOSQL-couchdb for this.  https://couchdb.apache.org/
+we'll use NoSQL-couchdb for this.  https://couchdb.apache.org/
 
 This might look like overkill for what we are doing,
 but we'll use only 1% of the whole package,
@@ -192,7 +196,7 @@ So we can use this to store the results of the more 'expensive' operations, like
 
 
 
-### D)
+### D) Expand to Wikidata for Persistent identifier
 
 Start exploring the wiki-data set, we'll use this as a gazetter later on to match our NER's, 
 well store the records in SOLR later, but first look at the set a bit more in depth,
