@@ -142,11 +142,21 @@ DST_papers_meta / 1 /  fulltext:
 ### A) Retrive Article
 
 
-Getting the dst-set / newspaper id's complete, 
+Getting the dst-set / newspaper id's complete
 
-U can use PPN's to get complete newspaper-titles. I've added some example code,
-still needs some work for your goals, but it uses PPN's as identifiers for complete
-newspaper-titles.
+From the events metadata (e.g., title, date, ...) construct a search&retrieve query for newspaper article using event title and a a date range from date_y - 10 to date_y + 10 for each events. 
+
+E.g.,
+```
+f"https://jsru.kb.nl/sru/sru?version=1.2&operation=searchRetrieve&x-collection=DDD_artikel&recordSchema=indexing&startRecord=1&maximumRecords=1&query=\"%s\" AND (date within \"%s %s\")"
+```
+
+
+Alternative: 
+Willem Jan
+>You can use PPN's to get complete newspaper-titles. I've added some example code,
+>still needs some work for your goals, but it uses PPN's as identifiers for complete
+>newspaper-titles.
 
 You can iter over SRU results using the startRecord parameter,
 (so the first request is just fetching the expexed nr of results (maxrecords=1),
