@@ -13,3 +13,11 @@
   - [ ] ??? 
   
 #### Tasks (<=30 mins)
+deal with one example events: 2e expeditie naar nias 
+- [x] show src using the framework app
+- [x] parse and enrich src metadata
+- [x] load src metadata to couchDB 
+- [ ] harvest article based on this event
+- [ ] load dst metadata to couchDB 
+
+deal with NER
