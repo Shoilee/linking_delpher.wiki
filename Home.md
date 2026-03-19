@@ -204,9 +204,17 @@ just get the basics up and running, add, delete and mutate (a value) in a docume
 
 So we can use this to store the results of the more 'expensive' operations, like NER-results.
 
+### D) Disambiguate Person Entities
+Start diambiguating the entities in between the newspaper articles using the context (e.g., same events, article publication time-frame, mentioned place --> assumtion should give enough context to disambiguate person entities.
+
+All articles for event-1 (they are also within a given publishing time-frame)
+
+Fuzzy-match in between given all person entities?
+
+First, disambiguate within same article (multiple mention of the same person)
 
 
-### D) Expand to Wikidata for Persistent identifier
+### E) Expand to Wikidata for Persistent identifier
 
 Start exploring the wiki-data set, we'll use this as a gazetter later on to match our NER's, 
 well store the records in SOLR later, but first look at the set a bit more in depth,

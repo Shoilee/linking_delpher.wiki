@@ -1,10 +1,15 @@
-- [x] get flask script up & running
-- [x] make list of sample events
-- [x] create event metadata on the fly
-- [ ] Download newspaper article (with Nias 2nd exp)
-  - [ ] Maybe 1000
-  - [ ] Xml convert to rdf
-  - [ ] Analyze through triple store
-  - [ ] Answer the following questions
-    - [ ] What newspaper is interesting? 
-    - [ ] What article is interesting? With what title
+#### Project (>30mins)
+- NER Wrapper
+  - [x] run GysBERT: https://huggingface.co/emanjavacas/GysBERT 
+  - [ ] Evaluate the GysBERT pretrained model   
+  - [ ] differences/advantage in between m-bert or BERTje with GysBERT
+
+- Explore Data 
+  - [ ] look into data (what does it contain? Can I evaluate current NER with this?)
+  - [ ] [Europeana Newspapers NER](https://lab.kb.nl/dataset/europeana-newspapers-ner) : https://kbresearch.nl/static/data/
+- Entity Disambiguation
+  - [ ] Disambigute the entities in between the newspaper articles using the context (e.g., same events, article publication time-frame, mentioned place --> assumtion should give enough context to disambiguate person entities)
+- Entity Linking
+  - [ ] ??? 
+  
+#### Tasks (<=30 mins)
