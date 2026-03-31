@@ -230,4 +230,39 @@ for example, I'm unsure how re-direction pages are handled in wikidata,
 and they do contain alternative labels for exising entities..
 https://nl.wikipedia.org/wiki/Best_(doorverwijspagina)
 
+```python
+# Pseudocode: Building Person List Across Retrieved Articles for an Event
+# Input: event, article_list (retrieved newspapers for the event)
+# Output: person_list (global deduplicated persons with article metadata)
 
+for event in event_list:
+    person_list = []  # [{id: str, name: str, place: str, articles: [{article_id: str, metadata: dict}] }]
+    for article in event.retrieved_articles:
+        persons_in_article = article.persons  # [{name: , offset: }, {name: , offset: }, ...]
+        persons_in_article_wit_identifier = article.persons  # [, {id: , name: , offset: }, ...]
+        
+        for person in persons_in_article:
+            # Check if person already exists in event person_list (disambiguation)
+            existing_person = find_person_in_list(person_list, person.name) # returns None or identifier
+            
+            if not existing_person:  # New person - add to list
+                new_id = generate_unique_id()
+                person_list.append({
+                    id: new_id,
+                    name: person.name
+                })
+            else:
+                new_id = existing_person
+            
+            # Link current person from existing persons list
+            persons_in_article_wit_identifier.append({
+                    id: new_id, 
+                    name: person.name, 
+                    offset: person.offset 
+            })
+            
+        # update  article.persons
+        article.persons = persons_in_article_wit_identifier
+
+ 
+```
