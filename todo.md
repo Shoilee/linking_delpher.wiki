@@ -14,13 +14,37 @@
   - [ ] Disambigute the entities in between the newspaper articles using the context (e.g., same events, article publication time-frame, mentioned place --> assumtion should give enough context to disambiguate person entities)
 - Entity Linking
   - [ ] ??? 
+- Data Description
+  - [x] what type of event we are selecting
+  - [x] what article we are recieving
+  - [ ] what is the publication years range for the harvest articles
   
 #### Tasks (<=30 mins)
 deal with one example events: 2e expeditie naar nias 
 - [x] show src using the framework app
 - [x] parse and enrich src metadata
 - [x] load src metadata to couchDB 
-- [ ] harvest article based on this event
-- [ ] load dst metadata to couchDB 
+- [x] harvest article based on this event
+- [x] load dst metadata to couchDB 
 
-deal with NER
+#### Research Tasks 
+##### Events list: 
+We are only successful to extract article for 10 events out of a list of 325. The reason for this drop is the followig: 
+- no date and no description: that leave us with 67 events
+- the articles do not have exact match of the event title, at least within the +/- 10 years of the start date of the events
+- [ ] how do we quanitfy or ensure if the matched articles are a `true` match for the given event.
+- [ ] where do we find list of events which might be a better match or with alternate title for the same events. E.g., like wikidata style
+
+##### Assigning Place Identifier: 
+- [ ] what method? 
+- [ ] quantify success
+
+##### Person Disambiguation: 
+- [ ] what method? 
+- [ ] quantify success
+
+##### Think about if all these are successful then what? 
+- [ ]
+- [ ]
+
+##### Constructing KG out of the articles, explaining relationship of person with histevents (wishful for now): 
