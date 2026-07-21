@@ -35,6 +35,10 @@ We are only successful to extract article for 10 events out of a list of 325. Th
 - [ ] how do we quanitfy or ensure if the matched articles are a `true` match for the given event.
 - [ ] where do we find list of events which might be a better match or with alternate title for the same events. E.g., like wikidata style
 
+##### Named Entity Recognition
+My assumption is GysBERT trained on AI-trainset would just work. 
+- [ ] The question remains what advantage is here. Basically answer why not the others? 
+
 ##### Assigning Place Identifier: 
 - [ ] what method? 
 - [ ] quantify success
