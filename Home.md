@@ -1,5 +1,7 @@
 Welcome to the linking_delpher wiki!
 
+## Project Description
+
 This project investigates **how historical events can be linked to the people involved in them, and how those people and their relationships are represented within newspaper articles**. It aims to identify the relevant persons mentioned in connection with a given historical event and to analyze the network of relationships, roles, and references through which they are described in the text.
 
 For example, given the historical event `tweede expeditie naar nias`, we retrieved `204` articles. We then applied NER to each article to identify person entities, which yielded an average number of [TODO: ...] person mentions per article. To reduce irrelevant results, we retained only those persons who were mentioned in the same sentence as the geographic location Nias, or in the sentence immediately before or after it. Using this filtering step, we identified [TODO: ...] person-name mentions in total. We then performed person disambiguation to merge mentions referring to the same individual, resulting in a smaller set of unique persons. The resulting person network visualization is shown below, where we can observe how individuals are connected within the historical context.
@@ -22,6 +24,7 @@ Challenge: To compare different variants of these steps, we need ground truth da
 
 This would also help us determine which (type of) algorithms or models are best suited to our data by understanding the shortcoming.
 
+*Average reader can ignore the following section*
 
 ## Data Structure
 
