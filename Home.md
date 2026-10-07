@@ -9,11 +9,13 @@ For example, given the historical event `tweede expeditie naar nias`, we retriev
 ![vis.png](vis.png)
 
 
-|Steps| Name | Input | output |  Method | Visual Available? | ToDos| Improvement needed
-|---| --- | ---| ---| ---| ---| ---| ---|
-|Step-1| Retrieve Article | Historial Event Title and time-period | Relevant articles from the Delpher newspaper dataset | SRU query using the event title and matching words, filtered to articles published within 10 years after the event start date | NO | | We also have event descriptions (elasticsearch) 
-|Step-2| Apply NER | OCRed article text | Annotations for person, place, organization, and historical events| GliNER with labels persoonsnaam, organisatie, locatie (geografisch), historisch_event | YES| | We can play around with the annotation labels or with different models
-|Step-3| Person disambiguation | Extracted person-name entities | Identified mentions of the same person (assign URI) | Sentence embeddings with GysBERT on name strings | YES| | More context could improve disambiguation; Currently, script uses string-level matching only
+|Steps| Name | Input | output |  Method | Inspection Module| Visual Available? | ToDos| Improvement needed
+|---| --- | ---| ---| ---| ---| ---| ---| ---|
+|Step-1| Retrieve Article | Historial Event Title and time-period | Relevant articles from the Delpher newspaper dataset | SRU query using the event title and matching words, filtered to articles published within 10 years after the event start date | User can delete irrelevant articles (multipage_app/show_article.py)| YES | | We also have event descriptions (elasticsearch) 
+|Step-2| Apply NER | OCRed article text | Annotations for person, place, organization, and historical events| GliNER with labels persoonsnaam, organisatie, locatie (geografisch), historisch_event | User can delete and add new annotation per article (src/inspect_ner.ipynb)| YES| | We can play around with the annotation labels or with different models
+|Step-3| Person disambiguation | Extracted person-name entities | Identified mentions of the same person (assign URI) | Sentence embeddings with GysBERT on name strings | User can add or delete links in between node (src/similar_person_vis.py)| YES| | More context could improve disambiguation; Currently, script uses string-level matching only
+
+The final network of people and article is going to visualised through src/person-article_vis.py .
 
 
 Challenge: To compare different variants of these steps, we need ground truth data. One possible workflow is:
